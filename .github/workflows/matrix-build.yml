@@ -1,0 +1,34 @@
+
+name: Matrix Build with Artifacts
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node-version: ['18']
+    steps:
+      - name: matrix-f907d2c
+        run: echo "Building for ${{ matrix.os }} with Node ${{ matrix.node-version }}"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Generate build artifact
+        run: |
+          echo "Build output for ${{ matrix.os }} / Node ${{ matrix.node-version }}" > build-output.txt
+          cat build-output.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-f907d2c-${{ matrix.os }}
+          path: build-output.txt
